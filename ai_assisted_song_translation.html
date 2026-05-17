@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI-Assisted Song Translation</title>
+<style>
+@page { size: 16in 9in; margin: 0; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f3f5f8;
+  color: #18233a;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+.slide {
+  width: 16in;
+  height: 9in;
+  page-break-after: always;
+  background: white;
+  position: relative;
+  overflow: hidden;
+  padding: 0.55in 0.72in 0.62in;
+}
+.slide::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 0.16in;
+  background: #214f9a;
+}
+.slide::after {
+  display: none;
+}
+.slide-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.34in;
+}
+.slide-number {
+  position: absolute;
+  right: 0.72in;
+  bottom: 0.14in;
+  color: #111111;
+  font-size: 10pt;
+}
+.progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.08in;
+  background: #d7deec;
+}
+.progress-bar {
+  display: block;
+  height: 100%;
+  background: #214f9a;
+}
+header {
+  color: #214f9a;
+  font-size: 34pt;
+  font-weight: 650;
+  border-bottom: 2px solid #d7deec;
+  padding-bottom: 0.14in;
+  margin-bottom: 0.28in;
+}
+main {
+  font-size: 25pt;
+  line-height: 1.24;
+}
+p { margin: 0 0 0.22in; }
+p.small { font-size: 18pt; line-height: 1.18; }
+p.huge { font-size: 54pt; line-height: 1.05; font-weight: 650; }
+ul, ol {
+  margin: 0.12in 0 0.12in 0.5in;
+  padding: 0;
+}
+li {
+  margin: 0.12in 0;
+  padding-left: 0.12in;
+}
+.spacer { height: 0.18in; }
+.block {
+  border: 1px solid #b9c6dc;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 0.08in;
+}
+.block-title {
+  background: #214f9a;
+  color: white;
+  font-weight: 650;
+  padding: 0.1in 0.18in;
+  font-size: 18pt;
+}
+.block p,
+.block li {
+  font-size: 16pt;
+  line-height: 1.18;
+}
+.block p { padding: 0 0.18in; }
+.block p:first-of-type { padding-top: 0.16in; }
+.block ul { margin: 0.08in 0 0.16in 0.54in; }
+.code-block {
+  margin: 0;
+  padding: 0.16in 0.2in;
+  border: 1px solid #b9c6dc;
+  border-radius: 8px;
+  background: #f7f9fc;
+  color: #111111;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12.2pt;
+  line-height: 1.16;
+  white-space: pre-wrap;
+}
+.title-slide {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: white;
+}
+.title-slide::before,
+.title-slide::after { display: none; }
+h1 {
+  margin: 0 0 0.22in;
+  font-size: 48pt;
+  color: #111111;
+  text-shadow: none;
+}
+h2 {
+  margin: 0 0 0.42in;
+  font-size: 28pt;
+  color: #111111;
+  font-weight: 500;
+}
+.author {
+  font-size: 22pt;
+  color: #111111;
+}
+</style>
+</head>
+<body>
+
+      <section class="slide title-slide">
+        <div>
+          <h1>AI-Assisted Song Translation</h1>
+          <h2>From Literal Translation to Singable Adaptation</h2>
+          <p class="author">Evgenii Avdeev</p>
+        </div>
+        <footer class="slide-footer">
+          <span class="slide-number">1 / 17</span>
+          <span class="progress-track"><span class="progress-bar" style="width: 5.8824%"></span></span>
+        </footer>
+      </section>
+
+      <section class="slide">
+        <header>Goal</header>
+        <main><p class="large">How can we use LLMs and AI music tools to adapt songs from other languages (Russian, Spanish, Hindi, etc.) into English so that the result:</p>
+<ul><li>sounds natural;</li><li>preserves the emotional core of the original;</li><li>can actually be sung;</li><li>works as a standalone English-language song.</li></ul></main>
+        <footer class="slide-footer">
+          <span class="slide-number">2 / 17</span>
+          <span class="progress-track"><span class="progress-bar" style="width: 11.7647%"></span></span>
+        </footer>
+      </section>
+
+      <section class="slide">
+        <header>Main Idea</header>
+        <main><p class="large">Song translation is not only about transferring meaning.</p>
+<div class="spacer"></div>
+<p class="large">It is a balance between:</p>
+<ul><li>meaning;</li><li>rhythm;</li><li>rhyme;</li><li>vocal delivery;</li><li>natural language;</li><li>cultural adaptation.</li></ul></main>
+        <footer class="slide-footer">
+          <span class="slide-number">3 / 17</span>
+          <span class="progress-track"><span class="progress-bar" style="width: 17.6471%"></span></span>
+        </footer>
+      </section>
+
+      <section class="slide">
+        <header>Three Levels of Working with Lyrics</header>
+        <main><ol><li><strong>Literal translation</strong> &mdash; a direct translation used to understand the meaning.</li><li><strong>Singable translation</strong> &mdash; a version that preserves meaning and can be sung.</li><li><strong>Adaptation</strong> &mdash; a new English version that preserves the emotion, imagery, and dramatic structure.</li></ol>
+<div class="spacer"></div>
+<p class="large">For songs, the best target is usually not level 1, but level 2 or 3.</p></main>
+        <footer class="slide-footer">
+          <span class="slide-number">4 / 17</span>
+          <span class="progress-track"><span class="progress-bar" style="width: 23.5294%"></span></span>
+        </footer>
+      </section>
+
+      <section class="slide">
+        <header>The Pentathlon Principle</header>
+        <main><p class="large">Peter Low suggests evaluating song translation using five criteria:</p>
+<ul><li><strong>Singability</strong> &mdash; can the lyrics be sung naturally?</li><li><strong>Sense</strong> &mdash; is the meaning preserved?</li><li><strong>Naturalness</strong> &mdash; does it sound natural in the target language?</li><li><strong>Rhythm</strong> &mdash; does it fit the musical rhythm?</li><li><strong>Rhyme</strong> &mdash; does the rhyme work?</li></ul>
+<div class="spacer"></div>
+<p class="large">A good song translation is not perfect in one criterion. It is a strong balance between all five.</p></main>
+        <footer class="slide-footer">
+          <span class="slide-number">5 / 17</span>
+          <span class="progress-track"><span class="progress-bar" style="width: 29.4118%"></span></span>
+        </footer>
+      </section>
+
+      <section class="slide">
+        <header>Why Literal Translation Often Fails</header>
+        <main><p class="large">A literal translation may be accurate, but:</p>
+<ul><li>lines become too long;</li><li>word stress falls in the wrong places;</li><li>rhymes sound forced;</li><li>phrases feel like translated text;</li><li>the emotional impact becomes weaker.</li></ul>
+<div class="spacer"></div>
+<p class="large">In songs, what matters is not only what is said, but how it is sung.</p></main>
+        <footer class="slide-footer">
+          <span class="slide-number">6 / 17</span>
+          <span class="progress-track"><span class="progress-bar" style="width: 35.2941%"></span></span>
+        </footer>
+      </section>
+
+      <section class="slide">
+        <header>The Role of LLMs</header>
+        <main><p class="large">An LLM is useful not as a final author, but as a creative editing room.</p>
+<ul><li>Create a literal meaning draft.</li><li>Generate alternative lines.</li><li>Check rhyme and syllable count.</li><li>Rewrite lyrics into natural English.</li><li>Identify weak or awkward lines.</li><li>Adapt the style to a specific genre.</li></ul></main>
+        <footer class="slide-footer">
+          <span class="slide-number">7 / 17</span>
+          <span class="progress-track"><span class="progress-bar" style="width: 41.1765%"></span></span>
+        </footer>
+      </section>
+
+      <section class="slide">
+        <header>The Role of Suno</header>
+        <main><p class="large">Suno can be used as a vocal stress test.</p>
+<ul><li>Does the text fit the melody?</li><li>Is the pronunciation clear?</li><li>Are the lines too long?</li><li>Does the chorus work as a hook?</li><li>Are there awkward phrases when sung?</li></ul>
+<div class="spacer"></div>
+<p class="large">If a line looks good on paper but sounds bad when sung, it should be rewritten.</p></main>
+        <footer class="slide-footer">
+          <span class="slide-number">8 / 17</span>
+          <span class="progress-track"><span class="progress-bar" style="width: 47.0588%"></span></span>
+        </footer>
+      </section>
+
+      <section class="slide">
+        <header>Practical Part: What to Test</header>
+        <main><p class="large">For each translated version, we should check:</p>
+<ul><li>syllable count;</li><li>stress in key words;</li><li>rhyme quality;</li><li>naturalness of English;</li><li>emotional accuracy;</li><li>ease of pronunciation;</li><li>final result in Suno.</li></ul></main>
+        <footer class="slide-footer">
+          <span class="slide-number">9 / 17</span>
+          <span class="progress-track"><span class="progress-bar" style="width: 52.9412%"></span></span>
+        </footer>
+      </section>
+
+      <section class="slide">
+        <header>Practical Workflow</header>
+        <main><ol><li>Analyze the original: meaning, emotion, imagery.</li><li>Create a literal translation.</li><li>Define rhythm, syllables, and rhyme scheme.</li><li>Generate 5&ndash;10 alternatives for difficult lines.</li><li>Choose the most singable version.</li><li>Test it in Suno.</li><li>Rewrite weak parts.</li></ol></main>
+        <footer class="slide-footer">
+          <span class="slide-number">10 / 17</span>
+          <span class="progress-track"><span class="progress-bar" style="width: 58.8235%"></span></span>
+        </footer>
+      </section>
+
+      <section class="slide">
+        <header>Big prompt for LLM</header>
+        <main><pre class="code-block">I am adapting a song from [Russian/Spanish/Hindi language] into singable English.
+
+Goal: not a literal translation, but a natural English version that can be sung
+and could work as a pop song.
+
+For each line:
+- preserve the emotional meaning more than the exact wording
+- keep the syllable count close: original line / target syllables shown below
+- preserve or improve the rhyme scheme
+- avoid translationese
+- use natural contemporary English
+- make vowels and consonants singable
+- give 5 variants for each difficult line
+- mark which variant is best for Suno vocals
+
+Original:
+...
+
+Literal meaning:
+...
+
+Target structure:
+[Verse 1]
+Line 1: 7 syllables, ends with A rhyme
+Line 2: 6 syllables, ends with B rhyme
+...</pre></main>
+        <footer class="slide-footer">
+          <span class="slide-number">11 / 17</span>
+          <span class="progress-track"><span class="progress-bar" style="width: 64.7059%"></span></span>
+        </footer>
+      </section>
+
+      <section class="slide">
+        <header>Prompt for Review</header>
+        <main><pre class="code-block">Act as a vocal lyric editor.
+
+Check these English lyrics for:
+1. awkward English
+2. wrong stress placement
+3. lines too long for singing
+4. weak or forced rhymes
+5. words Suno may mispronounce
+6. places where the emotional meaning became weaker
+
+Suggest minimal edits, not a full rewrite.</pre></main>
+        <footer class="slide-footer">
+          <span class="slide-number">12 / 17</span>
+          <span class="progress-track"><span class="progress-bar" style="width: 70.5882%"></span></span>
+        </footer>
+      </section>
+
+      <section class="slide">
+        <header>What to Compare in Experiments</header>
+        <main><p class="large">We can test several approaches:</p>
+<ul><li>literal translation;</li><li>singable translation;</li><li>free adaptation;</li><li>version with strict rhyme;</li><li>version focused on natural English;</li><li>version optimized for Suno.</li></ul></main>
+        <footer class="slide-footer">
+          <span class="slide-number">13 / 17</span>
+          <span class="progress-track"><span class="progress-bar" style="width: 76.4706%"></span></span>
+        </footer>
+      </section>
+
+      <section class="slide">
+        <header>Evaluation Criteria</header>
+        <main><p class="large">Each version can be rated from 1 to 5:</p>
+<ul><li>semantic closeness;</li><li>naturalness;</li><li>singability;</li><li>rhythm;</li><li>rhyme;</li><li>emotional impact;</li><li>quality of the Suno result.</li></ul></main>
+        <footer class="slide-footer">
+          <span class="slide-number">14 / 17</span>
+          <span class="progress-track"><span class="progress-bar" style="width: 82.3529%"></span></span>
+        </footer>
+      </section>
+
+      <section class="slide">
+        <header>Demo Section</header>
+        <main><p class="huge">Demo</p>
+<div class="spacer"></div>
+<p class="large">Here you can show:</p>
+<ul><li>the original lyrics;</li><li>literal translation;</li><li>adapted English version;</li><li>Suno-generated result;</li><li>before/after comparison.</li></ul></main>
+        <footer class="slide-footer">
+          <span class="slide-number">15 / 17</span>
+          <span class="progress-track"><span class="progress-bar" style="width: 88.2353%"></span></span>
+        </footer>
+      </section>
+
+      <section class="slide">
+        <header>Conclusion</header>
+        <main><p class="large">The best format is not simply a ``song translator.''</p>
+<div class="spacer"></div>
+<p class="large">It is an <strong>AI-assisted lyric adaptation pipeline</strong>:</p>
+<ul><li><strong>ChatGPT / Claude</strong> &mdash; meaning, variants, rhyme, syllables.</li><li><strong>Manual editing</strong> &mdash; remove literalness and AI-sounding rhymes.</li><li><strong>Suno</strong> &mdash; vocal stress test.</li><li><strong>Second edit</strong> &mdash; revise according to how it actually sounds.</li><li><strong>Final lyrics</strong> &mdash; only after listening, not after a polished text in chat.</li></ul></main>
+        <footer class="slide-footer">
+          <span class="slide-number">16 / 17</span>
+          <span class="progress-track"><span class="progress-bar" style="width: 94.1176%"></span></span>
+        </footer>
+      </section>
+
+      <section class="slide">
+        <header>References</header>
+        <main><ul><li>Peter Low, <em>Translating Song: Lyrics and Texts</em></li><li>Peter Low, <em>The Pentathlon Principle</em></li><li><em>Towards Singable Lyrics Translation Using Large Language Models</em></li><li><em>Computational Interpretation of the Pentathlon Principle</em></li><li>Suno documentation: custom lyrics and song prompting</li></ul></main>
+        <footer class="slide-footer">
+          <span class="slide-number">17 / 17</span>
+          <span class="progress-track"><span class="progress-bar" style="width: 100.0000%"></span></span>
+        </footer>
+      </section>
+</body>
+</html>

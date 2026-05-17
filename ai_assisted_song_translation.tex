@@ -1,0 +1,281 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{hyperref}
+
+\title{AI-Assisted Song Translation}
+\subtitle{From Literal Translation to Singable Adaptation}
+\author{Evgenii Avdeev}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Goal}
+\Large
+How can we use LLMs and AI music tools to adapt songs from other languages (Russian, Spanish, Hindi, etc.) into English so that the result:
+
+\begin{itemize}
+  \item sounds natural;
+  \item preserves the emotional core of the original;
+  \item can actually be sung;
+  \item works as a standalone English-language song.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Main Idea}
+\Large
+Song translation is not only about transferring meaning.
+
+\vspace{0.5cm}
+
+It is a balance between:
+
+\begin{itemize}
+  \item meaning;
+  \item rhythm;
+  \item rhyme;
+  \item vocal delivery;
+  \item natural language;
+  \item cultural adaptation.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Three Levels of Working with Lyrics}
+\Large
+\begin{enumerate}
+  \item \textbf{Literal translation} --- a direct translation used to understand the meaning.
+  \item \textbf{Singable translation} --- a version that preserves meaning and can be sung.
+  \item \textbf{Adaptation} --- a new English version that preserves the emotion, imagery, and dramatic structure.
+\end{enumerate}
+
+\vspace{0.4cm}
+
+For songs, the best target is usually not level 1, but level 2 or 3.
+\end{frame}
+
+\begin{frame}{The Pentathlon Principle}
+\Large
+Peter Low suggests evaluating song translation using five criteria:
+
+\begin{itemize}
+  \item \textbf{Singability} --- can the lyrics be sung naturally?
+  \item \textbf{Sense} --- is the meaning preserved?
+  \item \textbf{Naturalness} --- does it sound natural in the target language?
+  \item \textbf{Rhythm} --- does it fit the musical rhythm?
+  \item \textbf{Rhyme} --- does the rhyme work?
+\end{itemize}
+
+\vspace{0.4cm}
+
+A good song translation is not perfect in one criterion. It is a strong balance between all five.
+\end{frame}
+
+\begin{frame}{Why Literal Translation Often Fails}
+\Large
+A literal translation may be accurate, but:
+
+\begin{itemize}
+  \item lines become too long;
+  \item word stress falls in the wrong places;
+  \item rhymes sound forced;
+  \item phrases feel like translated text;
+  \item the emotional impact becomes weaker.
+\end{itemize}
+
+\vspace{0.4cm}
+
+In songs, what matters is not only what is said, but how it is sung.
+\end{frame}
+
+\begin{frame}{The Role of LLMs}
+\Large
+An LLM is useful not as a final author, but as a creative editing room.
+
+\begin{itemize}
+  \item Create a literal meaning draft.
+  \item Generate alternative lines.
+  \item Check rhyme and syllable count.
+  \item Rewrite lyrics into natural English.
+  \item Identify weak or awkward lines.
+  \item Adapt the style to a specific genre.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The Role of Suno}
+\Large
+Suno can be used as a vocal stress test.
+
+\begin{itemize}
+  \item Does the text fit the melody?
+  \item Is the pronunciation clear?
+  \item Are the lines too long?
+  \item Does the chorus work as a hook?
+  \item Are there awkward phrases when sung?
+\end{itemize}
+
+\vspace{0.4cm}
+
+If a line looks good on paper but sounds bad when sung, it should be rewritten.
+\end{frame}
+
+\begin{frame}{Practical Part: What to Test}
+\Large
+For each translated version, we should check:
+
+\begin{itemize}
+  \item syllable count;
+  \item stress in key words;
+  \item rhyme quality;
+  \item naturalness of English;
+  \item emotional accuracy;
+  \item ease of pronunciation;
+  \item final result in Suno.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Practical Workflow}
+\Large
+\begin{enumerate}
+  \item Analyze the original: meaning, emotion, imagery.
+  \item Create a literal translation.
+  \item Define rhythm, syllables, and rhyme scheme.
+  \item Generate 5--10 alternatives for difficult lines.
+  \item Choose the most singable version.
+  \item Test it in Suno.
+  \item Rewrite weak parts.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Big prompt for LLM}
+\small
+\begin{verbatim}
+I am adapting a song from [Russian/Spanish/Hindi language] into singable English.
+
+Goal: not a literal translation, but a natural English version that can be sung
+and could work as a pop song.
+
+For each line:
+- preserve the emotional meaning more than the exact wording
+- keep the syllable count close: original line / target syllables shown below
+- preserve or improve the rhyme scheme
+- avoid translationese
+- use natural contemporary English
+- make vowels and consonants singable
+- give 5 variants for each difficult line
+- mark which variant is best for Suno vocals
+
+Original:
+...
+
+Literal meaning:
+...
+
+Target structure:
+[Verse 1]
+Line 1: 7 syllables, ends with A rhyme
+Line 2: 6 syllables, ends with B rhyme
+...
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Prompt for Review}
+\small
+\begin{verbatim}
+Act as a vocal lyric editor.
+
+Check these English lyrics for:
+1. awkward English
+2. wrong stress placement
+3. lines too long for singing
+4. weak or forced rhymes
+5. words Suno may mispronounce
+6. places where the emotional meaning became weaker
+
+Suggest minimal edits, not a full rewrite.
+\end{verbatim}
+\end{frame}
+
+\begin{frame}{What to Compare in Experiments}
+\Large
+We can test several approaches:
+
+\begin{itemize}
+  \item literal translation;
+  \item singable translation;
+  \item free adaptation;
+  \item version with strict rhyme;
+  \item version focused on natural English;
+  \item version optimized for Suno.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Evaluation Criteria}
+\Large
+Each version can be rated from 1 to 5:
+
+\begin{itemize}
+  \item semantic closeness;
+  \item naturalness;
+  \item singability;
+  \item rhythm;
+  \item rhyme;
+  \item emotional impact;
+  \item quality of the Suno result.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Demo Section}
+\Huge
+Demo
+
+\vspace{0.7cm}
+
+\Large
+Here you can show:
+
+\begin{itemize}
+  \item the original lyrics;
+  \item literal translation;
+  \item adapted English version;
+  \item Suno-generated result;
+  \item before/after comparison.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusion}
+\Large
+The best format is not simply a ``song translator.''
+
+\vspace{0.5cm}
+
+It is an \textbf{AI-assisted lyric adaptation pipeline}:
+
+\begin{itemize}
+  \item \textbf{ChatGPT / Claude} --- meaning, variants, rhyme, syllables.
+  \item \textbf{Manual editing} --- remove literalness and AI-sounding rhymes.
+  \item \textbf{Suno} --- vocal stress test.
+  \item \textbf{Second edit} --- revise according to how it actually sounds.
+  \item \textbf{Final lyrics} --- only after listening, not after a polished text in chat.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{References}
+\small
+\begin{itemize}
+  \item Peter Low, \textit{Translating Song: Lyrics and Texts}
+  \item Peter Low, \textit{The Pentathlon Principle}
+  \item \textit{Towards Singable Lyrics Translation Using Large Language Models}
+  \item \textit{Computational Interpretation of the Pentathlon Principle}
+  \item Suno documentation: custom lyrics and song prompting
+\end{itemize}
+\end{frame}
+
+\end{document}
